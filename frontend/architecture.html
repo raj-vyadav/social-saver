@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"/>
+<title>Social Saver — Architecture</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0a0a0f; font-family: 'DM Sans', sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem; }
+svg { max-width: 900px; width: 100%; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" font-family="'DM Sans', sans-serif">
+  <defs>
+    <linearGradient id="gPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="gGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="gAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="gBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#6b6b80"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#4ade80"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="560" fill="#0a0a0f" rx="20"/>
+  <rect width="900" height="560" fill="url(#bg)" rx="20" opacity="0.3"/>
+
+  <!-- Title -->
+  <text x="450" y="42" text-anchor="middle" fill="#e8e8f0" font-family="'Syne',sans-serif" font-size="20" font-weight="700">Social Saver — System Architecture</text>
+  <text x="450" y="62" text-anchor="middle" fill="#6b6b80" font-size="12">WhatsApp Bot → AI Processing → Dashboard</text>
+
+  <!-- ── Box 1: User / WhatsApp ── -->
+  <rect x="30" y="100" width="150" height="130" rx="14" fill="#111118" stroke="#25d366" stroke-width="1.5" stroke-opacity="0.6"/>
+  <text x="105" y="128" text-anchor="middle" font-size="28">📱</text>
+  <text x="105" y="152" text-anchor="middle" fill="#4ade80" font-family="'Syne',sans-serif" font-size="13" font-weight="600">User</text>
+  <text x="105" y="170" text-anchor="middle" fill="#6b6b80" font-size="11">Sends Instagram /</text>
+  <text x="105" y="185" text-anchor="middle" fill="#6b6b80" font-size="11">Twitter / Article</text>
+  <text x="105" y="200" text-anchor="middle" fill="#6b6b80" font-size="11">URL via WhatsApp</text>
+  <text x="105" y="222" text-anchor="middle" fill="#25d366" font-size="11" font-weight="500">WhatsApp</text>
+
+  <!-- Arrow 1→2 -->
+  <line x1="180" y1="165" x2="235" y2="165" stroke="#6b6b80" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="207" y="158" text-anchor="middle" fill="#6b6b80" font-size="9">POST /webhook</text>
+
+  <!-- ── Box 2: Twilio ── -->
+  <rect x="237" y="100" width="140" height="130" rx="14" fill="#111118" stroke="#f59e0b" stroke-width="1.5" stroke-opacity="0.6"/>
+  <text x="307" y="128" text-anchor="middle" font-size="28">🔁</text>
+  <text x="307" y="152" text-anchor="middle" fill="#f59e0b" font-family="'Syne',sans-serif" font-size="13" font-weight="600">Twilio</text>
+  <text x="307" y="170" text-anchor="middle" fill="#6b6b80" font-size="11">WhatsApp Sandbox</text>
+  <text x="307" y="185" text-anchor="middle" fill="#6b6b80" font-size="11">Receives message,</text>
+  <text x="307" y="200" text-anchor="middle" fill="#6b6b80" font-size="11">forwards to webhook</text>
+  <text x="307" y="220" text-anchor="middle" fill="#f59e0b" font-size="10">Meta Business API</text>
+
+  <!-- Arrow 2→3 -->
+  <line x1="377" y1="165" x2="432" y2="165" stroke="#6b6b80" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="404" y="158" text-anchor="middle" fill="#6b6b80" font-size="9">HTTP POST</text>
+
+  <!-- ── Box 3: Flask Backend ── -->
+  <rect x="435" y="80" width="170" height="170" rx="14" fill="#111118" stroke="url(#gPurple)" stroke-width="2"/>
+  <text x="520" y="113" text-anchor="middle" font-size="28">⚙️</text>
+  <text x="520" y="137" text-anchor="middle" fill="#a78bfa" font-family="'Syne',sans-serif" font-size="13" font-weight="700">Flask Backend</text>
+  <text x="520" y="156" text-anchor="middle" fill="#6b6b80" font-size="10.5">1. Extract URL from msg</text>
+  <text x="520" y="172" text-anchor="middle" fill="#6b6b80" font-size="10.5">2. Scrape OG metadata</text>
+  <text x="520" y="188" text-anchor="middle" fill="#6b6b80" font-size="10.5">3. Call AI for category</text>
+  <text x="520" y="204" text-anchor="middle" fill="#6b6b80" font-size="10.5">4. Save to SQLite</text>
+  <text x="520" y="220" text-anchor="middle" fill="#6b6b80" font-size="10.5">5. Reply to WhatsApp</text>
+  <text x="520" y="240" text-anchor="middle" fill="#7c3aed" font-size="10" font-weight="500">Python / Flask</text>
+
+  <!-- Arrow 3→4 (AI) going down -->
+  <line x1="520" y1="252" x2="520" y2="306" stroke="#6b6b80" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="545" y="282" fill="#6b6b80" font-size="9">AI request</text>
+
+  <!-- ── Box 4: OpenAI ── -->
+  <rect x="435" y="308" width="170" height="110" rx="14" fill="#111118" stroke="url(#gBlue)" stroke-width="1.5"/>
+  <text x="520" y="336" text-anchor="middle" font-size="22">🤖</text>
+  <text x="520" y="358" text-anchor="middle" fill="#38bdf8" font-family="'Syne',sans-serif" font-size="13" font-weight="600">AI Layer</text>
+  <text x="520" y="376" text-anchor="middle" fill="#6b6b80" font-size="10.5">Auto-tag category</text>
+  <text x="520" y="392" text-anchor="middle" fill="#6b6b80" font-size="10.5">1-sentence summary</text>
+  <text x="520" y="408" text-anchor="middle" fill="#38bdf8" font-size="10">OpenAI GPT-3.5 / Gemini</text>
+
+  <!-- Arrow AI back up (right side) — response -->
+  <path d="M615,363 Q660,363 660,280 Q660,200 615,200" stroke="#4ade80" stroke-width="1.5" fill="none" marker-end="url(#arrGreen)"/>
+  <text x="672" y="285" fill="#4ade80" font-size="9" text-anchor="middle">category +</text>
+  <text x="672" y="297" fill="#4ade80" font-size="9" text-anchor="middle">summary</text>
+
+  <!-- Arrow 3→5 (database) going right -->
+  <line x1="606" y1="165" x2="690" y2="165" stroke="#6b6b80" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="648" y="158" text-anchor="middle" fill="#6b6b80" font-size="9">INSERT row</text>
+
+  <!-- ── Box 5: Database ── -->
+  <rect x="692" y="100" width="170" height="130" rx="14" fill="#111118" stroke="url(#gGreen)" stroke-width="1.5"/>
+  <text x="777" y="128" text-anchor="middle" font-size="28">🗄️</text>
+  <text x="777" y="152" text-anchor="middle" fill="#34d399" font-family="'Syne',sans-serif" font-size="13" font-weight="600">Database</text>
+  <text x="777" y="170" text-anchor="middle" fill="#6b6b80" font-size="10.5">url, platform,</text>
+  <text x="777" y="185" text-anchor="middle" fill="#6b6b80" font-size="10.5">category, summary,</text>
+  <text x="777" y="200" text-anchor="middle" fill="#6b6b80" font-size="10.5">thumbnail, saved_at</text>
+  <text x="777" y="218" text-anchor="middle" fill="#34d399" font-size="10">SQLite / MongoDB</text>
+
+  <!-- Arrow 5→6 going down -->
+  <line x1="777" y1="232" x2="777" y2="348" stroke="#6b6b80" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="800" y="295" fill="#6b6b80" font-size="9">GET /api/saves</text>
+
+  <!-- ── Box 6: Dashboard ── -->
+  <rect x="692" y="350" width="170" height="130" rx="14" fill="#111118" stroke="url(#gAmber)" stroke-width="1.5"/>
+  <text x="777" y="378" text-anchor="middle" font-size="28">🖥️</text>
+  <text x="777" y="402" text-anchor="middle" fill="#fbbf24" font-family="'Syne',sans-serif" font-size="13" font-weight="600">Dashboard</text>
+  <text x="777" y="420" text-anchor="middle" fill="#6b6b80" font-size="10.5">Cards layout</text>
+  <text x="777" y="435" text-anchor="middle" fill="#6b6b80" font-size="10.5">Search &amp; filter</text>
+  <text x="777" y="450" text-anchor="middle" fill="#6b6b80" font-size="10.5">🎲 Random button</text>
+  <text x="777" y="468" text-anchor="middle" fill="#fbbf24" font-size="10">HTML + Vanilla JS</text>
+
+  <!-- ── Reply arrow back to user ── -->
+  <path d="M435,200 Q200,200 180,200" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="5,4" fill="none" marker-end="url(#arrGreen)"/>
+  <text x="310" y="215" text-anchor="middle" fill="#4ade80" font-size="9">✅ "Saved to Fitness bucket!"</text>
+
+  <!-- ── Legend ── -->
+  <rect x="30" y="460" width="620" height="72" rx="12" fill="#111118" stroke="#1a1a24" stroke-width="1"/>
+  <text x="50" y="482" fill="#6b6b80" font-size="11" font-weight="500">Flow:</text>
+  <circle cx="90" cy="499" r="5" fill="#7c3aed"/>
+  <text x="100" y="503" fill="#6b6b80" font-size="10">① User sends link via WhatsApp</text>
+  <circle cx="90" cy="518" r="5" fill="#38bdf8"/>
+  <text x="100" y="522" fill="#6b6b80" font-size="10">② Twilio forwards to Flask /webhook</text>
+  <circle cx="280" cy="499" r="5" fill="#a78bfa"/>
+  <text x="290" y="503" fill="#6b6b80" font-size="10">③ Backend scrapes metadata + calls AI</text>
+  <circle cx="280" cy="518" r="5" fill="#34d399"/>
+  <text x="290" y="522" fill="#6b6b80" font-size="10">④ Saves to DB, replies to user</text>
+  <circle cx="490" cy="499" r="5" fill="#fbbf24"/>
+  <text x="500" y="503" fill="#6b6b80" font-size="10">⑤ Dashboard fetches from REST API</text>
+  <circle cx="490" cy="518" r="5" fill="#4ade80"/>
+  <text x="500" y="522" fill="#6b6b80" font-size="10">⑥ User searches &amp; rediscovers saves</text>
+</svg>
+</body>
+</html>

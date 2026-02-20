@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Saver — Your Personal Knowledge Base</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ── Reset & Tokens ─────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #0a0a0f;
+        --surface: #111118;
+        --surface2: #1a1a24;
+        --border: rgba(255, 255, 255, 0.07);
+        --accent: #7c3aed;
+        --accent2: #06b6d4;
+        --accent3: #f59e0b;
+        --text: #e8e8f0;
+        --muted: #6b6b80;
+        --radius: 16px;
+        --font-display: "Syne", sans-serif;
+        --font-body: "DM Sans", sans-serif;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* ── Background grain ───────────────────────────────── */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* ── Hero / Header ──────────────────────────────────── */
+      header {
+        position: relative;
+        z-index: 10;
+        padding: 0 2rem;
+        background: linear-gradient(
+          180deg,
+          rgba(124, 58, 237, 0.15) 0%,
+          transparent 100%
+        );
+        border-bottom: 1px solid var(--border);
+      }
+
+      .header-inner {
+        max-width: 1280px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.5rem 0;
+      }
+
+      .logo {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1.4rem;
+        background: linear-gradient(135deg, #a78bfa, #38bdf8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -0.03em;
+      }
+
+      .logo-dot {
+        color: var(--accent3);
+        -webkit-text-fill-color: var(--accent3);
+      }
+
+      nav {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.5rem 1.1rem;
+        border-radius: 999px;
+        font-family: var(--font-body);
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: none;
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid var(--border);
+      }
+      .btn-ghost:hover {
+        background: var(--surface2);
+        color: var(--text);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), #4f46e5);
+        color: #fff;
+        box-shadow: 0 0 24px rgba(124, 58, 237, 0.35);
+      }
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 0 32px rgba(124, 58, 237, 0.5);
+      }
+
+      .btn-accent {
+        background: linear-gradient(135deg, var(--accent3), #ef4444);
+        color: #fff;
+      }
+      .btn-accent:hover {
+        transform: translateY(-1px);
+      }
+
+      /* ── Hero banner ───────────────────────────────────── */
+      .hero {
+        position: relative;
+        z-index: 5;
+        text-align: center;
+        padding: 5rem 2rem 3rem;
+      }
+
+      .hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 6vw, 5rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        margin-bottom: 1rem;
+      }
+
+      .hero h1 span {
+        background: linear-gradient(
+          135deg,
+          #a78bfa 0%,
+          #38bdf8 50%,
+          #f59e0b 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero p {
+        color: var(--muted);
+        font-size: 1.1rem;
+        max-width: 520px;
+        margin: 0 auto 2.5rem;
+        font-weight: 300;
+        line-height: 1.6;
+      }
+
+      /* ── Add link bar ──────────────────────────────────── */
+      .add-bar {
+        display: flex;
+        gap: 0.75rem;
+        max-width: 640px;
+        margin: 0 auto;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0.4rem 0.4rem 0.4rem 1.5rem;
+        box-shadow: 0 0 60px rgba(124, 58, 237, 0.1);
+        transition: box-shadow 0.3s;
+      }
+      .add-bar:focus-within {
+        box-shadow:
+          0 0 60px rgba(124, 58, 237, 0.25),
+          0 0 0 1px rgba(124, 58, 237, 0.4);
+      }
+
+      .add-bar input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+      }
+      .add-bar input::placeholder {
+        color: var(--muted);
+      }
+
+      /* ── Stats bar ─────────────────────────────────────── */
+      .stats-bar {
+        position: relative;
+        z-index: 5;
+        max-width: 1280px;
+        margin: 0 auto 2rem;
+        padding: 0 2rem;
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .stat-pill {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0.4rem 1rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .stat-pill strong {
+        color: var(--text);
+      }
+
+      /* ── Toolbar ────────────────────────────────────────── */
+      .toolbar {
+        position: relative;
+        z-index: 5;
+        max-width: 1280px;
+        margin: 0 auto 2rem;
+        padding: 0 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .search-wrap {
+        flex: 1;
+        min-width: 200px;
+        max-width: 380px;
+        position: relative;
+      }
+
+      .search-wrap svg {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+        pointer-events: none;
+      }
+
+      .search-input {
+        width: 100%;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0.6rem 1rem 0.6rem 2.8rem;
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .search-input:focus {
+        border-color: rgba(124, 58, 237, 0.5);
+      }
+
+      .filter-tabs {
+        display: flex;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+      }
+
+      .filter-tab {
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-family: var(--font-body);
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        transition: all 0.15s;
+      }
+      .filter-tab:hover {
+        color: var(--text);
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+      .filter-tab.active {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+
+      .ml-auto {
+        margin-left: auto;
+      }
+
+      /* ── Grid ───────────────────────────────────────────── */
+      .grid-wrap {
+        position: relative;
+        z-index: 5;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 2rem 6rem;
+      }
+
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.25rem;
+      }
+
+      /* ── Card ───────────────────────────────────────────── */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s,
+          border-color 0.25s;
+        animation: fadeUp 0.4s ease both;
+        position: relative;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.4),
+          0 0 0 1px rgba(124, 58, 237, 0.25);
+        border-color: rgba(124, 58, 237, 0.3);
+      }
+
+      .card-thumb {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        background: var(--surface2);
+        display: block;
+      }
+
+      .card-thumb-placeholder {
+        width: 100%;
+        height: 180px;
+        background: linear-gradient(
+          135deg,
+          var(--surface2) 0%,
+          rgba(124, 58, 237, 0.1) 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+      }
+
+      .card-body {
+        padding: 1.1rem 1.2rem 1rem;
+      }
+
+      .card-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.6rem;
+      }
+
+      .platform-badge {
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+      }
+      .platform-instagram {
+        background: rgba(225, 48, 108, 0.15);
+        color: #f04f88;
+      }
+      .platform-twitter {
+        background: rgba(29, 161, 242, 0.15);
+        color: #38bdf8;
+      }
+      .platform-article {
+        background: rgba(16, 185, 129, 0.15);
+        color: #34d399;
+      }
+
+      .category-chip {
+        font-size: 0.72rem;
+        font-weight: 500;
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--muted);
+      }
+
+      .card-summary {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: var(--text);
+        margin-bottom: 0.9rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .card-date {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .card-actions {
+        display: flex;
+        gap: 0.4rem;
+      }
+
+      .icon-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .icon-btn:hover {
+        background: var(--surface2);
+        color: var(--text);
+      }
+      .icon-btn.danger:hover {
+        background: rgba(239, 68, 68, 0.15);
+        color: #f87171;
+        border-color: rgba(239, 68, 68, 0.3);
+      }
+
+      /* ── Empty state ────────────────────────────────────── */
+      .empty {
+        text-align: center;
+        padding: 6rem 2rem;
+        grid-column: 1/-1;
+      }
+      .empty-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+      }
+      .empty h3 {
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+      }
+      .empty p {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      /* ── Modal ──────────────────────────────────────────── */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(8px);
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      .modal-overlay.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .modal {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: calc(var(--radius) * 1.5);
+        padding: 2rem;
+        max-width: 540px;
+        width: 100%;
+        transform: scale(0.95);
+        transition: transform 0.2s;
+      }
+      .modal-overlay.open .modal {
+        transform: scale(1);
+      }
+
+      .modal h2 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .form-group {
+        margin-bottom: 1rem;
+      }
+      .form-label {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-bottom: 0.4rem;
+        font-weight: 500;
+      }
+      .form-input {
+        width: 100%;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.65rem 0.9rem;
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .form-input:focus {
+        border-color: rgba(124, 58, 237, 0.5);
+      }
+
+      .modal-footer {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+      }
+
+      /* ── Random modal ───────────────────────────────────── */
+      .random-card {
+        background: linear-gradient(
+          135deg,
+          rgba(124, 58, 237, 0.15),
+          rgba(6, 182, 212, 0.1)
+        );
+        border: 1px solid rgba(124, 58, 237, 0.3);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        margin-top: 1rem;
+        text-align: center;
+      }
+
+      .random-card .r-cat {
+        font-size: 0.75rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 0.4rem;
+      }
+      .random-card .r-summary {
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.5;
+        margin-bottom: 1rem;
+      }
+      .random-card a {
+        color: var(--accent2);
+        font-size: 0.85rem;
+        text-decoration: none;
+        word-break: break-all;
+      }
+      .random-card a:hover {
+        text-decoration: underline;
+      }
+
+      /* ── WhatsApp QR section ────────────────────────────── */
+      .wa-section {
+        position: relative;
+        z-index: 5;
+        max-width: 1280px;
+        margin: 0 auto 4rem;
+        padding: 0 2rem;
+      }
+
+      .wa-card {
+        background: linear-gradient(
+          135deg,
+          rgba(37, 211, 102, 0.08),
+          rgba(6, 182, 212, 0.05)
+        );
+        border: 1px solid rgba(37, 211, 102, 0.2);
+        border-radius: calc(var(--radius) * 1.5);
+        padding: 2rem 2.5rem;
+        display: flex;
+        align-items: center;
+        gap: 2.5rem;
+        flex-wrap: wrap;
+      }
+
+      .wa-icon {
+        font-size: 3.5rem;
+        flex-shrink: 0;
+      }
+
+      .wa-text h3 {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        margin-bottom: 0.4rem;
+      }
+      .wa-text p {
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+      .wa-text .wa-number {
+        display: inline-block;
+        margin-top: 0.75rem;
+        background: rgba(37, 211, 102, 0.15);
+        border: 1px solid rgba(37, 211, 102, 0.3);
+        color: #4ade80;
+        padding: 0.35rem 1rem;
+        border-radius: 999px;
+        font-family: monospace;
+        font-size: 0.9rem;
+        letter-spacing: 0.05em;
+      }
+
+      /* ── Toast ──────────────────────────────────────────── */
+      .toast {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 999;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0.8rem 1.2rem;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        transform: translateY(80px);
+        opacity: 0;
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .toast.success {
+        border-color: rgba(74, 222, 128, 0.3);
+      }
+      .toast.error {
+        border-color: rgba(248, 113, 113, 0.3);
+      }
+
+      /* ── Loading spinner ────────────────────────────────── */
+      .spinner {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        border-top-color: #a78bfa;
+        animation: spin 0.6s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ── Responsive ────────────────────────────────────── */
+      @media (max-width: 600px) {
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+        .add-bar {
+          border-radius: 16px;
+          flex-direction: column;
+          padding: 0.75rem;
+        }
+        .add-bar input {
+          padding: 0.3rem 0;
+        }
+        .toolbar {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .search-wrap {
+          max-width: 100%;
+        }
+        .wa-card {
+          flex-direction: column;
+          gap: 1rem;
+        }
+        .header-inner {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ── Header ─────────────────────────────────────── -->
+    <header>
+      <div class="header-inner">
+        <div class="logo">Social<span class="logo-dot">.</span>Saver</div>
+        <nav>
+          <button class="btn btn-ghost" onclick="openRandom()">
+            🎲 Random
+          </button>
+          <button class="btn btn-primary" onclick="openAddModal()">
+            + Add Link
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ── Hero ──────────────────────────────────────── -->
+    <section class="hero">
+      <h1>Your saves,<br /><span>finally organized.</span></h1>
+      <p>
+        Forward any Instagram Reel, tweet, or article to your WhatsApp bot — it
+        auto-tags and saves it here forever.
+      </p>
+
+      <div class="add-bar">
+        <input
+          type="url"
+          id="quickUrl"
+          placeholder="Paste an Instagram, Twitter, or article link…"
+          onkeydown="if (event.key === 'Enter') quickSave();"
+        />
+        <button class="btn btn-primary" onclick="quickSave()" id="quickBtn">
+          Save it
+        </button>
+      </div>
+    </section>
+
+    <!-- ── WhatsApp CTA ─────────────────────────────── -->
+    <div class="wa-section">
+      <div class="wa-card">
+        <div class="wa-icon">📱</div>
+        <div class="wa-text">
+          <h3>Save from WhatsApp in 2 seconds</h3>
+          <p>
+            Message your bot number, paste any social link, and it
+            auto-categorizes &amp; appears here instantly. No app download
+            needed.
+          </p>
+          <div class="wa-number">+1 (415) 523-8886 — Twilio Sandbox</div>
+        </div>
+        <div style="margin-left: auto">
+          <a
+            href="https://wa.me/14155238886?text=Hello"
+            target="_blank"
+            class="btn btn-ghost"
+            style="border-color: rgba(37, 211, 102, 0.3); color: #4ade80"
+          >
+            Open WhatsApp →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Stats bar ────────────────────────────────── -->
+    <div class="stats-bar">
+      <div class="stat-pill">📦 <strong id="totalCount">0</strong> saves</div>
+      <div class="stat-pill" id="topCatStat" style="display: none">
+        🏆 Top: <strong id="topCat">—</strong>
+      </div>
+    </div>
+
+    <!-- ── Toolbar ──────────────────────────────────── -->
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.35-4.35" />
+        </svg>
+        <input
+          class="search-input"
+          type="text"
+          placeholder="Search your saves…"
+          id="searchInput"
+          oninput="debouncedLoad()"
+        />
+      </div>
+
+      <div class="filter-tabs" id="filterTabs">
+        <button
+          class="filter-tab active"
+          data-cat="All"
+          onclick="setCategory('All', this)"
+        >
+          All
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Grid ────────────────────────────────────── -->
+    <div class="grid-wrap">
+      <div class="cards-grid" id="grid">
+        <div class="empty">
+          <div class="empty-icon">🌙</div>
+          <h3>Nothing saved yet</h3>
+          <p>Paste a link above or forward one to your WhatsApp bot.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Add Link Modal ───────────────────────────── -->
+    <div
+      class="modal-overlay"
+      id="addModal"
+      onclick="if (event.target === this) closeAddModal();"
+    >
+      <div class="modal">
+        <h2>🔗 Save a Link</h2>
+        <div class="form-group">
+          <label class="form-label">URL</label>
+          <input
+            class="form-input"
+            type="url"
+            id="modalUrl"
+            placeholder="https://instagram.com/p/…"
+          />
+        </div>
+        <div class="modal-footer">
+          <button
+            class="btn btn-ghost"
+            onclick="closeAddModal()"
+            style="flex: 1"
+          >
+            Cancel
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="modalSave()"
+            style="flex: 2"
+            id="modalSaveBtn"
+          >
+            Save &amp; Categorize
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Random Modal ─────────────────────────────── -->
+    <div
+      class="modal-overlay"
+      id="randomModal"
+      onclick="if (event.target === this) closeRandom();"
+    >
+      <div class="modal">
+        <h2>🎲 Random Inspiration</h2>
+        <div id="randomContent"></div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" onclick="closeRandom()" style="flex: 1">
+            Close
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="openRandom()"
+            style="flex: 1"
+          >
+            Another one!
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Toast ────────────────────────────────────── -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const API = "/api"; // Change to http://localhost:5000/api if opening file directly
+      let currentCategory = "All";
+      let searchDebounce = null;
+
+      // ── Load cards ──────────────────────────────────────────────
+      async function loadCards() {
+        const search = document.getElementById("searchInput").value;
+        const cat = currentCategory === "All" ? "" : currentCategory;
+
+        try {
+          const r = await fetch(
+            `${API}/saves?search=${encodeURIComponent(search)}&category=${encodeURIComponent(cat)}`,
+          );
+          const items = await r.json();
+          renderCards(items);
+          document.getElementById("totalCount").textContent = items.length;
+        } catch (e) {
+          renderMockData();
+        }
+
+        try {
+          const r2 = await fetch(`${API}/categories`);
+          const cats = await r2.json();
+          if (cats.length > 0) {
+            document.getElementById("topCat").textContent = cats[0].category;
+            document.getElementById("topCatStat").style.display = "";
+          }
+          const tabs = document.getElementById("filterTabs");
+          tabs.innerHTML = `<button class="filter-tab ${currentCategory === "All" ? "active" : ""}" data-cat="All" onclick="setCategory('All',this)">All</button>`;
+          cats.forEach((c) => {
+            const active = currentCategory === c.category ? "active" : "";
+            tabs.innerHTML += `<button class="filter-tab ${active}" data-cat="${c.category}" onclick="setCategory('${c.category}',this)">${c.category}</button>`;
+          });
+        } catch {}
+      }
+      function renderCards(items) {
+        const grid = document.getElementById("grid");
+        if (!items.length) {
+          grid.innerHTML = `<div class="empty"><div class="empty-icon">🔍</div><h3>Nothing found</h3><p>Try a different search or category.</p></div>`;
+          return;
+        }
+        grid.innerHTML = items.map((item, i) => cardHTML(item, i)).join("");
+      }
+
+      function cardHTML(item, i) {
+        const delay = Math.min(i * 40, 400);
+        const platformClass = `platform-${item.platform || "article"}`;
+        const platformLabel =
+          (item.platform || "article").charAt(0).toUpperCase() +
+          (item.platform || "article").slice(1);
+        const date = item.saved_at
+          ? new Date(item.saved_at).toLocaleDateString("en-US", {
+              month: "short",
+              day: "numeric",
+            })
+          : "";
+        const thumb = item.thumbnail
+          ? `<img class="card-thumb" src="${escHtml(item.thumbnail)}" alt="" loading="lazy" )">`
+          : ``;
+
+        return `
+      <div class="card" style="animation-delay:${delay}ms">
+        <a href="${escHtml(item.url)}" target="_blank" rel="noopener">${thumb}</a>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="platform-badge ${platformClass}">${platformLabel}</span>
+            <span class="category-chip"> ${item.category}</span>
+          </div>
+          <p class="card-summary">${escHtml(item.summary || "")}</p>
+          <div class="card-footer">
+            <span class="card-date">${date}</span>
+            <div class="card-actions">
+              <button class="icon-btn" title="Open link" onclick="window.open('${escHtml(item.url)}','_blank')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </button>
+              <button class="icon-btn danger" title="Delete" onclick="deleteItem(${item.id})">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+      }
+
+      function escHtml(s) {
+        if (!s) return "";
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // ── Demo mock data ───────────────────────────────────────────
+      function renderMockData() {
+        const mocks = [
+          {
+            id: 1,
+            url: "https://instagram.com/p/demo1",
+            platform: "instagram",
+            category: "Fitness",
+            summary:
+              "Amazing 10-minute core workout routine for beginners you can do at home.",
+            thumbnail: "",
+            saved_at: new Date().toISOString(),
+          },
+          {
+            id: 2,
+            url: "https://twitter.com/demo/status/1",
+            platform: "twitter",
+            category: "Coding",
+            summary:
+              "Thread explaining how to use React hooks effectively in production apps.",
+            thumbnail: "",
+            saved_at: new Date().toISOString(),
+          },
+          {
+            id: 3,
+            url: "https://medium.com/demo-article",
+            platform: "article",
+            category: "Design",
+            summary:
+              "The principles of good typography and why spacing matters more than font choice.",
+            thumbnail: "",
+            saved_at: new Date().toISOString(),
+          },
+          {
+            id: 4,
+            url: "https://instagram.com/p/demo2",
+            platform: "instagram",
+            category: "Food",
+            summary:
+              "Quick 15-minute pasta recipe with creamy tomato sauce and fresh basil.",
+            thumbnail: "",
+            saved_at: new Date().toISOString(),
+          },
+          {
+            id: 5,
+            url: "https://instagram.com/p/demo3",
+            platform: "instagram",
+            category: "Travel",
+            summary:
+              "Hidden gems in Lisbon Portugal most tourists never discover.",
+            thumbnail: "",
+            saved_at: new Date().toISOString(),
+          },
+          {
+            id: 6,
+            url: "https://twitter.com/demo/status/2",
+            platform: "twitter",
+            category: "Finance",
+            summary:
+              "Why index funds consistently beat actively managed portfolios over 10 years.",
+            thumbnail: "",
+            saved_at: new Date().toISOString(),
+          },
+        ];
+        document.getElementById("totalCount").textContent = mocks.length;
+        renderCards(mocks);
+      }
+
+      // ── Category filter ──────────────────────────────────────────
+      function setCategory(cat, el) {
+        currentCategory = cat;
+        document
+          .querySelectorAll(".filter-tab")
+          .forEach((b) => b.classList.remove("active"));
+        el.classList.add("active");
+        loadCards();
+      }
+
+      // ── Debounce search ──────────────────────────────────────────
+      function debouncedLoad() {
+        clearTimeout(searchDebounce);
+        searchDebounce = setTimeout(loadCards, 300);
+      }
+
+      // ── Quick save ───────────────────────────────────────────────
+      async function quickSave() {
+        const url = document.getElementById("quickUrl").value.trim();
+        if (!url) {
+          showToast("Paste a URL first!", "error");
+          return;
+        }
+        await saveUrl(url, "quickBtn", "Save it", () => {
+          document.getElementById("quickUrl").value = "";
+        });
+      }
+
+      // ── Modal save ───────────────────────────────────────────────
+      function openAddModal() {
+        document.getElementById("addModal").classList.add("open");
+        setTimeout(() => document.getElementById("modalUrl").focus(), 100);
+      }
+      function closeAddModal() {
+        document.getElementById("addModal").classList.remove("open");
+      }
+
+      async function modalSave() {
+        const url = document.getElementById("modalUrl").value.trim();
+        if (!url) {
+          showToast("Enter a URL first!", "error");
+          return;
+        }
+        await saveUrl(url, "modalSaveBtn", "Save & Categorize", () => {
+          document.getElementById("modalUrl").value = "";
+          closeAddModal();
+        });
+      }
+
+      async function saveUrl(url, btnId, btnLabel, onSuccess) {
+        const btn = document.getElementById(btnId);
+        btn.innerHTML = '<div class="spinner"></div> Saving…';
+        btn.disabled = true;
+
+        try {
+          const r = await fetch(`${API}/saves`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url }),
+          });
+          if (!r.ok) throw new Error("Server error");
+          const item = await r.json();
+          showToast(`Saved to ${item.category}!`, "success");
+          onSuccess();
+          loadCards();
+        } catch (e) {
+          // Demo mode fallback
+          showToast("✅ Saved! (demo mode — no backend connected)", "success");
+          onSuccess();
+        }
+
+        btn.innerHTML = btnLabel;
+        btn.disabled = false;
+      }
+
+      // ── Delete ───────────────────────────────────────────────────
+      async function deleteItem(id) {
+        if (!confirm("Remove this save?")) return;
+        try {
+          await fetch(`${API}/saves/${id}`, { method: "DELETE" });
+          loadCards();
+          showToast("Deleted!", "success");
+        } catch {
+          showToast("Could not delete (no backend)", "error");
+        }
+      }
+
+      // ── Random ───────────────────────────────────────────────────
+      async function openRandom() {
+        document.getElementById("randomModal").classList.add("open");
+        const el = document.getElementById("randomContent");
+        el.innerHTML =
+          '<div style="text-align:center;padding:2rem"><div class="spinner" style="margin:auto"></div></div>';
+
+        try {
+          const r = await fetch(`${API}/random`);
+          const item = await r.json();
+          el.innerHTML = `
+          <div class="random-card">
+            <div class="r-cat">${item.platform} · ${item.category}</div>
+            <div class="r-summary">${escHtml(item.summary)}</div>
+            <a href="${escHtml(item.url)}" target="_blank">${escHtml(item.url)}</a>
+          </div>`;
+        } catch {
+          const demos = [
+            {
+              emoji: "💪",
+              cat: "Fitness",
+              summary: "A killer HIIT workout that takes only 20 minutes.",
+              url: "https://instagram.com/p/demo",
+            },
+            {
+              emoji: "🍜",
+              cat: "Food",
+              summary:
+                "Authentic ramen recipe with homemade tare and chashu pork.",
+              url: "https://instagram.com/p/demo2",
+            },
+          ];
+          const d = demos[Math.floor(Math.random() * demos.length)];
+          el.innerHTML = `
+          <div class="random-card">
+            <div class="r-cat">Demo · ${d.cat}</div>
+            <div class="r-summary">${d.summary}</div>
+            <a href="${d.url}" target="_blank">${d.url}</a>
+          </div>`;
+        }
+      }
+
+      function closeRandom() {
+        document.getElementById("randomModal").classList.remove("open");
+      }
+
+      // ── Toast ────────────────────────────────────────────────────
+      function showToast(msg, type = "success") {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.className = `toast ${type} show`;
+        setTimeout(() => t.classList.remove("show"), 3000);
+      }
+
+      // ── Init ─────────────────────────────────────────────────────
+      loadCards();
+    </script>
+  </body>
+</html>
